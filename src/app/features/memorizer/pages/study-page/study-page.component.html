@@ -1,0 +1,24 @@
+<div class="max-w-3xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg">
+  @if (gameStatus() === "SETUP") {
+    <app-study-setup
+      [(text)]="targetText"
+      (start)="startGame()"
+    />
+  }
+
+  @if (gameStatus() === "GAME") {
+    <app-game-area
+      [(userInput)]="userInput"
+      (input)="onType()"
+      (reset)="resetGame()"
+      [progress]="progress()"
+      [targetText]="targetText()"
+    />
+  }
+
+  @if (gameStatus() === "WIN") {
+    <app-success-view
+      (reset)="resetGame()"
+    />
+  }
+</div>

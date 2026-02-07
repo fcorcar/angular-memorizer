@@ -1,0 +1,30 @@
+<div class="space-y-6">
+  <div class="flex justify-between items-end">
+    <h2 class="text-2xl font-bold text-indigo-600">¡Demuestra que lo sabes!</h2>
+    <button
+      (click)="onReset()"
+      class="text-sm text-gray-400 hover:text-red-500"
+    >
+      Cancelar
+    </button>
+  </div>
+
+  <div class="w-full bg-gray-200 rounded-full h-2.5">
+    <div
+      class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300"
+      [style.width.%]="progress()"
+    ></div>
+  </div>
+  <p class="text-right text-xs text-gray-500">
+    {{ userInput().length }} / {{ targetText().length }} letras
+  </p>
+
+  <textarea
+    [ngModel]="userInput()"
+    (ngModelChange)="onInputChange($event)"
+    onpaste="return false;"
+    class="w-full h-40 p-4 border-2 border-indigo-100 rounded-lg focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none text-lg tracking-wide"
+    placeholder="Empieza a escribir... si fallas, se borrará todo."
+    autofocus
+  ></textarea>
+</div>
